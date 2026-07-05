@@ -1,5 +1,12 @@
 import { Star, Heart } from "lucide-react";
-import { formatRupiah } from "../utils/formatRupiah";
+
+function formatRupiah(value) {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0,
+  }).format(value);
+}
 
 export default function ProductCard({ product, onAddToCart }) {
   return (
